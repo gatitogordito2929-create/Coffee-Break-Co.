@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Break</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+display:flex;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#eee3d7,#f7f2ed,#e6d6c7);
+background-size:300%;
+animation:bg 14s infinite alternate;
+}
+
+@keyframes bg{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+/* SIDEBAR */
+.sidebar{
+width:340px;
+background:linear-gradient(180deg,#5d3b24,#2d1a10);
+padding:50px;
+position:relative;
+overflow:hidden;
+}
+
+/* DECORACIONES */
+.sidebar::before{
+content:"";
+position:absolute;
+width:480px;
+height:480px;
+left:-170px;
+top:-140px;
+border:2px solid rgba(255,255,255,.14);
+transform:rotate(45deg);
+animation:spin 16s linear infinite;
+pointer-events:none;
+}
+
+.sidebar::after{
+content:"";
+position:absolute;
+width:220px;
+height:220px;
+right:-70px;
+bottom:120px;
+border:1px solid rgba(255,255,255,.10);
+animation:spin2 12s linear infinite;
+pointer-events:none;
+}
+
+@keyframes spin{
+100%{transform:rotate(405deg);}
+}
+
+@keyframes spin2{
+100%{transform:rotate(-360deg);}
+}
+
+/* TITULO */
+.sidebar h1{
+color:white;
+font-size:44px;
+margin-bottom:60px;
+position:relative;
+z-index:2;
+animation:float 5s infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-6px);}
+}
+
+/* BOTONES */
+.sidebar button{
+width:100%;
+padding:20px;
+margin-bottom:15px;
+border:none;
+background:transparent;
+color:white;
+font-size:18px;
+text-align:left;
+cursor:pointer;
+border-radius:18px;
+transition:.3s;
+position:relative;
+z-index:2;
+}
+
+.sidebar button:hover{
+transform:translateX(10px);
+background:rgba(255,255,255,.08);
+}
+
+.sidebar button.active{
+background:rgba(255,255,255,.14);
+border:2px solid rgba(255,255,255,.45);
+}
+
+/* MAIN */
+.main{
+flex:1;
+overflow:auto;
+padding:70px;
+}
+
+/* PAGES (SIN ANIMACIÓN) */
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+/* CARD */
+.card{
+max-width:1200px;
+background:rgba(255,255,255,.93);
+padding:75px;
+border-radius:35px;
+box-shadow:0 20px 60px rgba(0,0,0,.08);
+animation:card 6s infinite;
+}
+
+@keyframes card{
+50%{transform:translateY(-6px);}
+}
+
+h2{
+font-size:58px;
+color:#5d3b24;
+margin-bottom:35px;
+font-weight:normal;
+}
+
+h3{
+font-size:30px;
+margin-top:45px;
+margin-bottom:20px;
+color:#5d3b24;
+}
+
+p{
+font-size:19px;
+line-height:2.4;
+margin-bottom:22px;
+}
+
+img,video{
+width:100%;
+border-radius:20px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h1>Coffee Break</h1>
+
+<button class="active" onclick="openPage('general',this)">General</button>
+<button onclick="openPage('quienes',this)">Quiénes somos</button>
+<button onclick="openPage('cafes',this)">Cómo preparamos</button>
+<button onclick="openPage('productos',this)">Menú</button>
+
+</div>
+
+<div class="main">
+
+<!-- GENERAL -->
+<div class="page active" id="general">
+<div class="card">
+
+<h2>General</h2>
+
+<p>
+Coffee Break es una cafetería moderna creada como un espacio diseñado para ofrecer una experiencia completa, donde el ambiente, el diseño y el producto trabajan juntos para generar una sensación única en cada visita.
+</p>
+
+<p>
+El proyecto nace con la idea de convertir una pausa cotidiana en un momento más agradable, combinando comodidad, estética y funcionalidad en un mismo lugar.
+</p>
+
+<p>
+El espacio está pensado para distintos tipos de personas: quienes llegan a tomar algo rápido, quienes buscan trabajar o estudiar, y quienes quieren relajarse por más tiempo.
+</p>
+
+<p>
+La iluminación cálida, la distribución abierta y la organización del mobiliario buscan generar fluidez y confort dentro del local.
+</p>
+
+<p>
+Cada zona tiene un propósito, pero todas comparten la misma identidad visual para mantener coherencia en toda la cafetería.
+</p>
+
+<p>
+Coffee Break no solo busca ser un punto de consumo, sino un lugar reconocible y agradable que invite a quedarse.
+</p>
+
+<p>
+El proyecto continúa evolucionando con mejoras constantes, nuevas ideas de diseño y posibles ampliaciones en el futuro.
+</p>
+
+</div>
+</div>
+
+<!-- QUIENES SOMOS -->
+<div class="page" id="quienes">
+<div class="card">
+
+<h2>Quiénes somos</h2>
+
+<p>
+Coffee Break nace como un proyecto enfocado en crear una cafetería donde la experiencia del cliente sea tan importante como el producto que se ofrece.
+</p>
+
+<p>
+La idea principal es construir un espacio moderno, cómodo y con una identidad visual fuerte que lo haga reconocible.
+</p>
+
+<p>
+El equipo detrás del proyecto busca mantener una experiencia consistente en todos los aspectos: ambiente, diseño, atención y presentación del producto.
+</p>
+
+<p>
+Cada detalle del lugar fue pensado para generar una sensación equilibrada entre modernidad y calidez, evitando que el espacio se sienta frío o vacío.
+</p>
+
+<p>
+Coffee Break está diseñado para adaptarse a diferentes estilos de visita, desde reuniones rápidas hasta estancias largas.
+</p>
+
+<p>
+La meta es crear un lugar que las personas asocien con tranquilidad, comodidad y una experiencia agradable.
+</p>
+
+<p>
+Con el tiempo, el proyecto busca seguir creciendo, incorporando nuevas ideas, mejoras visuales y expansión del concepto.
+</p>
+
+</div>
+</div>
+
+<!-- CAFES -->
+<div class="page" id="cafes">
+<div class="card">
+
+<h2>Cómo preparamos nuestros cafés</h2>
+
+<p>
+En Coffee Break, la preparación de cada bebida sigue un proceso estructurado que busca mantener calidad, consistencia y una presentación uniforme.
+</p>
+
+<p>
+Todo inicia con la selección del tipo de café o bebida, considerando el estilo y la experiencia que se desea ofrecer.
+</p>
+
+<p>
+Luego se realiza la preparación cuidando proporciones, tiempos y técnica para asegurar un resultado equilibrado.
+</p>
+
+<p>
+El proceso no solo se enfoca en el sabor, sino también en la presentación visual, ya que forma parte de la experiencia del cliente.
+</p>
+
+<p>
+Cada bebida es revisada para mantener un estándar consistente sin importar la hora o el día.
+</p>
+
+<p>
+El objetivo es que cada café mantenga la misma calidad y sensación en cada preparación.
+</p>
+
+<h3>Video del proceso</h3>
+
+<video controls>
+<source src="Cafes.mp4" type="video/mp4">
+</video>
+
+</div>
+</div>
+
+<!-- MENÚ -->
+<div class="page" id="productos">
+<div class="card">
+
+<h2>Nuestros productos</h2>
+
+<p>
+El menú de Coffee Break está diseñado para ofrecer variedad sin perder claridad ni coherencia en la experiencia general.
+</p>
+
+<p>
+Incluye bebidas calientes como café espresso, americano, cappuccino y latte, además de bebidas frías como frappés, cafés helados y opciones especiales de temporada.
+</p>
+
+<p>
+También se incluyen acompañamientos como postres, panadería y opciones ligeras para complementar la experiencia.
+</p>
+
+<p>
+Cada producto está diseñado no solo para el sabor, sino también para mantener una presentación visual consistente y atractiva.
+</p>
+
+<p>
+El menú se actualiza constantemente con nuevas ideas, combinaciones y temporadas especiales que permiten mantener variedad.
+</p>
+
+<p>
+La idea principal no es tener un menú excesivamente grande, sino uno bien estructurado, claro y de calidad.
+</p>
+
+<h3>Menú visual</h3>
+
+<img src="WhatsApp Image 2026-06-29 at 6.13.29 PM.jpeg">
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+function openPage(id,btn){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.querySelectorAll(".sidebar button").forEach(b=>{
+b.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+btn.classList.add("active");
+
+/* DETENER Y REINICIAR VIDEO */
+document.querySelectorAll("video").forEach(v=>{
+v.pause();
+v.currentTime = 0;
+});
+
+}
+
+</script>
+
+</body>
+</html>
